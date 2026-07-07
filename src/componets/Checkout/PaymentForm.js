@@ -75,7 +75,8 @@ export default function PaymentForm(props) {
                   inputRef={register}
                   required
                   onChange={(e) => selectCardType(e)}
-                  defaultValue="Select a Card"
+                  defaultValue=""
+                  SelectDisplayProps={{ "data-testid": "card-type-select" }}
                 >
                   <MenuItem value={4}>VISA</MenuItem>
                   <MenuItem value={5}>Master</MenuItem>

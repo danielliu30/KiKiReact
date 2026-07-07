@@ -99,10 +99,10 @@ function SignIn(props) {
             onSubmit={handleSubmit((data) => onLogIn(data))}
           >
             <TextField
-              id="outlined-basic"
+              id="signin-email"
               variant="outlined"
               name="email"
-              error={!!errors.name}
+              error={!!errors.email}
               label="Email"
               helperText={"Can't be blank or only White Spaces"}
               inputRef={register({
@@ -116,10 +116,10 @@ function SignIn(props) {
             ></TextField>
 
             <TextField
-              id="outlined-basic"
+              id="signin-password"
               variant="outlined"
               name="password"
-              error={!!errors.name}
+              error={!!errors.password}
               label="Password"
               type="password"
               inputRef={register({

@@ -1,50 +1,32 @@
-import React, { useEffect, useState } from "react";
-import ReactDOM from "react-dom";
+import React, { useState } from "react";
 import "../css/Verified.css";
 import "bootstrap/dist/css/bootstrap.css";
 import { Button } from "react-bootstrap";
 
 function Verified() {
-  const [validate, setValidate] = useState(false);
-  const [buttonValidate, setButtonValidate] = useState(false);
+  const [validated, setValidated] = useState(null);
   const queryString = window.location.pathname.split("/").pop();
 
   const verifyAccount = () => {
     fetch("http://localhost:8080/customer/verifiedToken-" + queryString)
       .then((response) => response.json())
       .then((result) => {
-        //setValidate(result),
-        setButtonValidate(false);
+        setValidated(Boolean(result));
+      })
+      .catch(() => {
+        setValidated(false);
       });
-    if (validate) {
-      return (
-        <div>
-          <script>function myFunction() {alert("Account is Verified!")}</script>
-        </div>
-      );
-    } else {
-      return (
-        <div>
-          <script>
-            function myFunction(){" "}
-            {alert("Account NOT verified : token invalid")}
-          </script>
-        </div>
-      );
-    }
   };
 
-  if (!buttonValidate) {
-    return (
-      <div className="row d-flex justify-content-center">
-        <div className="text-center">
-          <Button onClick={() => verifyAccount()}>Verify</Button>
-        </div>
+  return (
+    <div className="row d-flex justify-content-center">
+      <div className="text-center">
+        <Button onClick={verifyAccount}>Verify</Button>
+        {validated === true && <p>Account is Verified!</p>}
+        {validated === false && <p>Account NOT verified: token invalid</p>}
       </div>
-    );
-  }
+    </div>
+  );
 }
-
-ReactDOM.render(<Verified />, document.getElementById("root"));
 
 export default Verified;

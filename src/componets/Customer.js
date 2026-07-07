@@ -34,7 +34,7 @@ function Customer() {
   } else {
     return (
       <div>
-        <table class="table table-striped">
+        <table className="table table-striped">
           <thead>
             <tr>
               <th scope="col">Customers</th>
@@ -43,8 +43,8 @@ function Customer() {
             </tr>
           </thead>
           <tbody>
-            {categories.map((item) => (
-              <tr>
+            {categories.map((item, index) => (
+              <tr key={item.name || index}>
                 <th scope="row"></th>
                 <td>{item.name}</td>
                 <td>{item.member}</td>

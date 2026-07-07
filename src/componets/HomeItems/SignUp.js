@@ -90,10 +90,10 @@ function SignUp(props) {
           noValidate
         >
           <TextField
-            id="outlined-basic"
+            id="signup-username"
             variant="outlined"
             name="Username"
-            error={!!errors.name}
+            error={!!errors.Username}
             label="Username"
             helperText={"Can't be blank or only White Spaces"}
             inputRef={register({
@@ -106,10 +106,10 @@ function SignUp(props) {
             fullWidth
           ></TextField>
           <TextField
-            id="outlined-basic"
+            id="signup-email"
             variant="outlined"
             name="email"
-            error={!!errors.name}
+            error={!!errors.email}
             label="Email"
             helperText={"Can't be blank or only White Spaces"}
             inputRef={register({
@@ -123,10 +123,10 @@ function SignUp(props) {
           ></TextField>
 
           <TextField
-            id="outlined-basic"
+            id="signup-password"
             variant="outlined"
             name="password"
-            error={!!errors.name}
+            error={!!errors.password}
             label="Password"
             type="password"
             helperText={"Can't be blank or only White Spaces"}

@@ -33,7 +33,11 @@ function ShoppingCartItem(props) {
             />
             <Typography variant="body2" color="textSecondary" component="p">
               ${props.item[1].cost}
-              <IconButton color="default" onClick={() => handleDelete()}>
+              <IconButton
+                color="default"
+                aria-label="delete item"
+                onClick={() => handleDelete()}
+              >
                 <DeleteIcon />
               </IconButton>
             </Typography>

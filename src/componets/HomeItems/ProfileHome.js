@@ -78,7 +78,11 @@ function ProfileHome() {
           aria-label="upload picture"
           component="span"
         >
-          <Avatar alt={temp} src={profilePic} className={classes.profilePic} />
+          <Avatar
+            alt="profile picture"
+            src={profilePic}
+            className={classes.profilePic}
+          />
         </IconButton>
       </label>
 
